@@ -8,13 +8,19 @@ app_license = "mit"
 fixtures = [
     {"dt": "Custom Field", "filters": [["dt", "in", ["Item", "Work Order", "Subcontracting Receipt Item"]]]},
     {"dt": "Role", "filters": [["name", "like", "Pattudai%"]]},
+    # ===== AI ROUND =====
+    {"dt": "Module Def", "filters": [["name", "=", "Pattudai AI"]]},
 ]
 
 
 doc_events = {
     "Subcontracting Receipt":{
         "before_submit":"pattudai.events.subcontracting_receipt.check_receipt",
-        "on_submit":"pattudai.events.subcontracting_receipt.update_production",
+        "on_submit": [
+            "pattudai.events.subcontracting_receipt.update_production",
+            # ===== AI ROUND =====
+            "pattudai.pattudai_ai.weaver_slip.attach_pdf.on_submit_weaver_slip",
+        ],
         "on_cancel":"pattudai.events.subcontracting_receipt.update_production"
     }
 }
@@ -25,7 +31,19 @@ scheduler_events = {
 	],
 }
 
-doctype_js = {"Supplier": "public/js/weekly_collection.js"}
+doctype_js = {
+    "Supplier": "public/js/weekly_collection.js",
+    # ===== AI ROUND =====
+    "Subcontracting Receipt": "public/js/pattudai_ai/weaver_slip.js",
+}
+
+# ===== AI ROUND =====
+jinja = {
+    "methods": [
+        "pattudai.pattudai_ai.weaver_slip.helpers.get_assignment_progress",
+        "pattudai.pattudai_ai.weaver_slip.helpers.get_weekly_rows",
+    ]
+}
 
 
 # Apps
@@ -279,3 +297,23 @@ doctype_js = {"Supplier": "public/js/weekly_collection.js"}
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# ===== AI ROUND =====
+doc_events.setdefault("*", {})["before_print"] = "pattudai.pattudai_ai.branding.prepare_letterhead"
+
+# ===== AI ROUND =====
+# The planner runs only on Mondays at midnight, in the site time zone.
+scheduler_events.setdefault("cron", {}).setdefault("0 0 * * 1", []).append(
+    "pattudai.pattudai_ai.planner.run.run_planner"
+)
+
+# ===== AI ROUND =====
+# Compare the previous eight complete weeks each Monday at 06:00.
+scheduler_events.setdefault("cron", {}).setdefault("0 6 * * 1", []).append(
+    "pattudai.pattudai_ai.yarn.run.run_check"
+)
+
+# ===== AI ROUND =====
+doc_events.setdefault("Stock Entry", {})["on_submit"] = "pattudai.pattudai_ai.lifecycle.delivery.on_manufacture"
+doctype_js["Weaver Profile"] = "public/js/pattudai_ai/give_paavu.js"
+doctype_js["Paavu Issue"] = "public/js/pattudai_ai/paavu_issue.js"

@@ -1,0 +1,206 @@
+{
+ "doctype": "DocType",
+ "name": "Paavu Issue",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "autoname": "PISS-.#####",
+ "field_order": [
+  "weaver",
+  "loom_id",
+  "assigned_date",
+  "column_break",
+  "paavu_item",
+  "paavu_serial_no",
+  "production",
+  "expected_sarees",
+  "saree_item",
+  "wage_column",
+  "wage_rate",
+  "preview_section",
+  "preview",
+  "posted",
+  "paavu_transfer",
+  "purchase_order",
+  "subcontracting_order",
+  "cone_issue_entry",
+  "assignment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "weaver",
+   "label": "Weaver",
+   "fieldtype": "Link",
+   "options": "Weaver Profile",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "loom_id",
+   "label": "Loom ID / \u0ba4\u0bb1\u0bbf",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "assigned_date",
+   "label": "Assigned Date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paavu_item",
+   "label": "Paavu Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "paavu_serial_no",
+   "label": "Paavu Serial No",
+   "fieldtype": "Link",
+   "options": "Serial No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "production",
+   "label": "Production / \u0b89\u0bb1\u0bcd\u0baa\u0ba4\u0bcd\u0ba4\u0bbf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "expected_sarees",
+   "label": "Expected Sarees",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saree_item",
+   "label": "Saree Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wage_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wage_rate",
+   "label": "Wage Rate",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "description": "Wage per saree / \u0b9a\u0bc7\u0bb2\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0ba9 \u0b95\u0bc2\u0bb2\u0bbf"
+  },
+  {
+   "fieldname": "preview_section",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.docstatus == 0 && doc.paavu_serial_no"
+  },
+  {
+   "fieldname": "preview",
+   "label": "What will be posted",
+   "fieldtype": "HTML",
+   "depends_on": "eval:doc.docstatus == 0"
+  },
+  {
+   "fieldname": "posted",
+   "label": "Posted Documents / \u0b86\u0bb5\u0ba3\u0b99\u0bcd\u0b95\u0bb3\u0bcd",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.docstatus != 0"
+  },
+  {
+   "fieldname": "paavu_transfer",
+   "label": "Paavu Transfer",
+   "fieldtype": "Link",
+   "options": "Stock Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "purchase_order",
+   "label": "Purchase Order",
+   "fieldtype": "Link",
+   "options": "Purchase Order",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "subcontracting_order",
+   "label": "Subcontracting Order",
+   "fieldtype": "Link",
+   "options": "Subcontracting Order",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cone_issue_entry",
+   "label": "Cone Issue Entry",
+   "fieldtype": "Link",
+   "options": "Stock Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "assignment",
+   "label": "Assignment",
+   "fieldtype": "Link",
+   "options": "Paavu Loom Assignment",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Paavu Issue",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Pattudai Production Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Pattudai Stock Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Managing Director",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

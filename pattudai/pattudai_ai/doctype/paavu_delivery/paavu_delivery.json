@@ -1,0 +1,110 @@
+{
+ "doctype": "DocType",
+ "name": "Paavu Delivery",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "is_submittable": 0,
+ "autoname": "PDEL-.#####",
+ "field_order": [
+  "work_order",
+  "assignment",
+  "weaver",
+  "paavu_item",
+  "serial_nos",
+  "transfer_entry",
+  "todo",
+  "status",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "work_order",
+   "label": "Work Order",
+   "fieldtype": "Link",
+   "options": "Work Order",
+   "in_list_view": 1,
+   "read_only": 1,
+   "unique": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "assignment",
+   "label": "Assignment",
+   "fieldtype": "Link",
+   "options": "Paavu Loom Assignment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weaver",
+   "label": "Weaver",
+   "fieldtype": "Link",
+   "options": "Weaver Profile",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "paavu_item",
+   "label": "Paavu Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "serial_nos",
+   "label": "Serial Numbers",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transfer_entry",
+   "label": "Transfer Entry",
+   "fieldtype": "Link",
+   "options": "Stock Entry",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "todo",
+   "label": "ToDo",
+   "fieldtype": "Link",
+   "options": "ToDo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Created\nNeeds attention",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Pattudai Production Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Pattudai Stock Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Managing Director",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

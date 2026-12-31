@@ -1,0 +1,97 @@
+{
+ "doctype": "DocType",
+ "name": "Paavu Plan Run",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "run_date",
+   "label": "Run Date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "horizon_weeks",
+   "label": "Horizon Weeks",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "simulations",
+   "label": "Simulations",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "make_days",
+   "label": "Make Days",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paavu_per_day",
+   "label": "Paavu Per Day",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary",
+   "label": "Summary",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "looms",
+   "label": "Looms",
+   "fieldtype": "Table",
+   "read_only": 1,
+   "options": "Paavu Plan Loom",
+   "description": "Expand a loom for its P20 need-by date, existing forecast and weekly model."
+  },
+  {
+   "fieldname": "tasks",
+   "label": "Tasks",
+   "fieldtype": "Table",
+   "read_only": 1,
+   "options": "Paavu Plan Task"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Pattudai Production Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Managing Director",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "field_order": [
+  "run_date",
+  "horizon_weeks",
+  "simulations",
+  "make_days",
+  "paavu_per_day",
+  "summary",
+  "looms",
+  "tasks"
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "format:PPR-{#####}",
+ "description": "Recommendations target P20 exhaustion. Idle risk and action use the scheduled ready date. Demo history is synthetic."
+}

@@ -1,0 +1,97 @@
+{
+ "doctype": "DocType",
+ "name": "Weaver Weekly Output",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "assignment",
+   "label": "Assignment",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Paavu Loom Assignment"
+  },
+  {
+   "fieldname": "weaver",
+   "label": "Weaver",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Weaver Profile",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "loom_id",
+   "label": "Loom ID",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "loom_type",
+   "label": "Loom Type",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "week_start",
+   "label": "Week Start",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sarees",
+   "label": "Sarees",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "source",
+   "label": "Source",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Receipts\nDemo",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1,
+   "description": "Demo is synthetic data. Submitted receipt totals take priority."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Pattudai Production Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Managing Director",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "field_order": [
+  "assignment",
+  "weaver",
+  "loom_id",
+  "loom_type",
+  "week_start",
+  "sarees",
+  "source"
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "format:WWO-{#####}",
+ "description": "Weekly output by weaver and loom. Demo rows are synthetic demonstration data, never actual receipts."
+}

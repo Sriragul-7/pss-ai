@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ token | e }}">
+<title>Saree Studio · Pattudai</title>
+<link rel="icon" href="/assets/pattudai/images/pattudai.svg">
+<style>{{ colocated_css | safe }}</style>
+<script type="importmap">{"imports":{"three":"/assets/pattudai/js/vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="/assets/pattudai/images/pattudai.svg" width="40" height="44" alt="">
+<div>Pattudai<small data-t="Silks & Sarees"></small></div></div>
+<nav><span id="buyer"></span><button id="lang">தமிழ்</button></nav>
+</div></header>
+<main class="wrap">
+<section id="account"></section>
+<section class="hero">
+<div class="copy"><small data-t="Wholesale collection"></small><h1 data-t="Saree Studio"></h1>
+<p data-t="Build your order in lots. See volume rates and delivery dates as you go."></p></div>
+<div id="silk"><img id="preview" alt=""><div id="caption"></div></div>
+</section>
+<section id="collection">
+<div class="heading"><div class="views"><button id="sheet" aria-pressed="true" data-t="Order Sheet"></button><button id="gallery" aria-pressed="false" data-t="Gallery"></button></div><button id="reorder" data-t="Reorder my last order" disabled></button></div>
+<div id="usual"></div>
+<div class="tools"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search"></label><div id="groups"></div><label class="toggle"><input type="checkbox" id="available"><span data-t="Available now"></span></label></div>
+<p id="notice" role="status"></p>
+<table id="grid">
+<thead><tr><th data-t="Design"></th><th data-t="Price per piece"></th><th data-t="Availability"></th><th data-t="Lots"></th><th data-t="Line total"></th></tr></thead>
+<tbody id="rows"><tr><td colspan="5" data-t="Checking…"></td></tr></tbody>
+</table>
+</section>
+<footer data-t="Illustrations are shown where product photos are unavailable."></footer>
+</main>
+<aside id="bar"><div class="wrap">
+<div class="summary">
+<div id="meter"><div id="minimum"></div><progress id="progress" max="24" value="0"></progress></div>
+<div id="metrics"></div>
+<button class="primary" id="place" data-t="Place Order Request" disabled></button>
+</div>
+<div id="advice" role="status"></div>
+</div></aside>
+<dialog id="details" aria-labelledby="title">
+<div class="heading"><h2 id="title" data-t="Order details"></h2><button id="close">×</button></div>
+<form id="request">
+<p id="review"></p>
+<label><span data-t="PO / reference number"></span><input id="po" maxlength="140"></label>
+<label><span data-t="Preferred delivery date"></span><input type="date" id="preferred" required></label>
+<label><span data-t="Delivery notes"></span><textarea id="notes" rows="3"></textarea></label>
+<p id="error" role="alert"></p>
+<button id="submit" class="primary" data-t="Place Order Request"></button>
+</form>
+<p id="success" role="status"></p>
+</dialog>
+<script type="module">{{ colocated_js | safe }}</script>
+</body></html>

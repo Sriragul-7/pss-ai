@@ -1,0 +1,133 @@
+{
+ "doctype": "DocType",
+ "name": "Weaver Yarn Weekly",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "description": "Weekly stock position. Demo rows are synthetic examples, not actual weaver activity. Ledger takes priority.",
+ "field_order": [
+  "weaver",
+  "supplier",
+  "warehouse",
+  "raw_material",
+  "week_start",
+  "issued_qty",
+  "standard_qty",
+  "balance_qty",
+  "adjustment_qty",
+  "valuation_rate",
+  "source"
+ ],
+ "fields": [
+  {
+   "fieldname": "weaver",
+   "label": "Weaver",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Weaver Profile",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "label": "Supplier",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "Warehouse",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "raw_material",
+   "label": "Raw Material",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Item",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "week_start",
+   "label": "Week Start",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "issued_qty",
+   "label": "Issued Qty",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "standard_qty",
+   "label": "Standard Qty",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "balance_qty",
+   "label": "Balance Qty",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "adjustment_qty",
+   "label": "Adjustment Qty",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "valuation_rate",
+   "label": "Valuation Rate",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source",
+   "label": "Source",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Ledger\nDemo",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Demo is synthetic and never replaces an actual Ledger week.",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Pattudai Production Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Managing Director",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "WYW-.#####"
+}

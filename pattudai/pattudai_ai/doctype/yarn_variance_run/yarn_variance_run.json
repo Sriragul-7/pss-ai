@@ -1,0 +1,82 @@
+{
+ "doctype": "DocType",
+ "name": "Yarn Variance Run",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "description": "Review indicators for complete weeks. Demo values are synthetic. No inventory is adjusted.",
+ "field_order": [
+  "run_date",
+  "window_weeks",
+  "overall_flag",
+  "total_value_at_risk",
+  "summary",
+  "weavers"
+ ],
+ "fields": [
+  {
+   "fieldname": "run_date",
+   "label": "Run Date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "window_weeks",
+   "label": "Window Weeks",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "overall_flag",
+   "label": "Overall Flag",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Normal\nWatch\nInvestigate"
+  },
+  {
+   "fieldname": "total_value_at_risk",
+   "label": "Total Value At Risk",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "summary",
+   "label": "Summary",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "weavers",
+   "label": "Weavers",
+   "fieldtype": "Table",
+   "read_only": 1,
+   "options": "Yarn Variance Weaver"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Pattudai Production Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Managing Director",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "YVR-.#####"
+}

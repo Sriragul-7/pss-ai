@@ -1,0 +1,22 @@
+{
+ "doctype": "Report",
+ "name": "Weaver Performance",
+ "report_name": "Weaver Performance",
+ "module": "Pattudai AI",
+ "is_standard": "Yes",
+ "report_type": "Script Report",
+ "ref_doctype": "Weaver Profile",
+ "add_total_row": 0,
+ "roles": [
+  {
+   "role": "Pattudai Production Manager"
+  },
+  {
+   "role": "Managing Director"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "modified": "2026-12-31 12:47:00.000000"
+}

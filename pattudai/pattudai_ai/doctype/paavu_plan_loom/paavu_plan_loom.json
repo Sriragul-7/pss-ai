@@ -1,0 +1,151 @@
+{
+ "doctype": "DocType",
+ "name": "Paavu Plan Loom",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "assignment",
+   "label": "Assignment",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Paavu Loom Assignment",
+   "columns": 2,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "weaver",
+   "label": "Weaver",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Weaver Profile"
+  },
+  {
+   "fieldname": "loom_id",
+   "label": "Loom ID",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remaining_qty",
+   "label": "Remaining Qty",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weekly_mean",
+   "label": "Weekly Mean",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "weekly_sigma",
+   "label": "Weekly Sigma",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "2",
+   "description": "Standard deviation with a floor of 10% of the weekly mean."
+  },
+  {
+   "fieldname": "history_weeks",
+   "label": "History Weeks",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exhaust_p10",
+   "label": "Exhaust P10",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "columns": 2,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "need_by_date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "label": "Need By (P20)",
+   "description": "About 80% of futures still have paavu at this date."
+  },
+  {
+   "fieldname": "exhaust_p50",
+   "label": "Exhaust P50",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "columns": 2,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "existing_forecast_date",
+   "label": "Existing Forecast Date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "description": "Copied for comparison only. The planner never updates the assignment."
+  },
+  {
+   "fieldname": "exhaust_p90",
+   "label": "Exhaust P90",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "columns": 2,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "p_idle",
+   "fieldtype": "Percent",
+   "label": "Idle Probability",
+   "precision": "1",
+   "read_only": 1,
+   "description": "Percentage of futures exhausted strictly before the planned ready date.",
+   "columns": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "risk_level",
+   "label": "Idle Risk",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "High\nMedium\nLow\nCovered",
+   "columns": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cover",
+   "label": "Cover",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Stock Paavu\nWork Order\nNone"
+  },
+  {
+   "fieldname": "note",
+   "label": "Note",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "field_order": [
+  "assignment",
+  "weaver",
+  "loom_id",
+  "remaining_qty",
+  "weekly_mean",
+  "weekly_sigma",
+  "history_weeks",
+  "exhaust_p10",
+  "need_by_date",
+  "exhaust_p50",
+  "existing_forecast_date",
+  "exhaust_p90",
+  "p_idle",
+  "risk_level",
+  "cover",
+  "note"
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1,
+ "description": "P20 is the need-by date. The other exhaustion percentiles are for comparison. Idle risk uses the scheduled ready date."
+}

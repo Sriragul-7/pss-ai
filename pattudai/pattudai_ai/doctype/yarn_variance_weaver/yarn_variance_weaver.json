@@ -1,0 +1,146 @@
+{
+ "doctype": "DocType",
+ "name": "Yarn Variance Weaver",
+ "module": "Pattudai AI",
+ "engine": "InnoDB",
+ "description": "Expand a row to review the quantities, cover, drift and reason.",
+ "field_order": [
+  "weaver",
+  "supplier",
+  "raw_material",
+  "source",
+  "issued",
+  "standard",
+  "issue_ratio",
+  "balance",
+  "cover_weeks",
+  "shrinkage_pct",
+  "peer_z",
+  "cusum_alarm",
+  "value_at_risk",
+  "flag",
+  "reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "weaver",
+   "label": "Weaver",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Weaver Profile",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "supplier",
+   "label": "Supplier",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "raw_material",
+   "label": "Raw Material",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "source",
+   "label": "Source",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Demo is synthetic and never replaces an actual Ledger week."
+  },
+  {
+   "fieldname": "issued",
+   "label": "Issued",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "standard",
+   "label": "Standard",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "issue_ratio",
+   "label": "Issue Ratio",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "balance",
+   "label": "Balance",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "cover_weeks",
+   "label": "Cover Weeks",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "shrinkage_pct",
+   "label": "Shrinkage %",
+   "fieldtype": "Percent",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "peer_z",
+   "label": "Peer Z",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "cusum_alarm",
+   "label": "CUSUM Alarm",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "value_at_risk",
+   "label": "Value At Risk",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "flag",
+   "label": "Flag",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Normal\nWatch\nInvestigate",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reason",
+   "label": "Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "description": "Statistical signals warrant review. They do not prove a loss."
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}
